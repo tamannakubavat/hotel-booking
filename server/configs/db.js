@@ -1,13 +1,13 @@
 import mongoose from "mongoose";
 
-const connectDB=async ()=>{
+const connectDB= async()=>{
     try{
-        mongoose.connection.on('connected',()=>console.log("Database Conncted"));
-         await mongoose.connect(`${process.env.MONGODB_URI}/theseraphine`)
-    }
-    catch (error)
+        mongoose.connection.on('connected',()=>console.log("database connected"));
+        await mongoose.connect(`${process.env.MONGO_URI}/theseraphine`)
+    }catch(error)
     {
-         console.log(error.message);
+        console.log(error.message);
     }
 }
+
 export default connectDB;
